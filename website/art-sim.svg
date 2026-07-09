@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s-card" x1="96" y1="96" x2="384" y2="332" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#EAF4F0"></stop>
+    </linearGradient>
+    <linearGradient id="s-chip" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E7F4F0"></stop>
+    </linearGradient>
+    <linearGradient id="s-heart" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#8FF0C7"></stop><stop offset="1" stop-color="#34C99A"></stop>
+    </linearGradient>
+  </defs>
+  <circle cx="240" cy="222" r="196" stroke="#6EE7B7" stroke-opacity="0.14" stroke-width="1.5"></circle>
+  <circle cx="240" cy="222" r="150" stroke="#6EE7B7" stroke-opacity="0.20" stroke-width="1.5"></circle>
+  <circle cx="392" cy="118" r="7" fill="#6EE7B7" fill-opacity="0.5"></circle>
+  <circle cx="86" cy="330" r="6" fill="#6EE7B7" fill-opacity="0.45"></circle>
+  
+  <rect x="96" y="92" width="288" height="196" rx="22" fill="url(#s-card)"></rect>
+  <rect x="96" y="92" width="288" height="196" rx="22" stroke="#0E6655" stroke-opacity="0.08" stroke-width="1.5"></rect>
+  <rect x="116" y="112" width="248" height="146" rx="12" fill="#062A22"></rect>
+  <path d="M132 190h22l12-30 20 62 16-42 10 18h58" stroke="#6EE7B7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+  <path d="M300 132c6-7 18-7 18 4 0 8-11 13-18 20-7-7-18-12-18-20 0-11 12-11 18-4z" fill="#34C99A"></path>
+  <rect x="132" y="228" width="46" height="8" rx="4" fill="#6EE7B7" fill-opacity="0.4"></rect>
+  <rect x="188" y="228" width="30" height="8" rx="4" fill="#6EE7B7" fill-opacity="0.28"></rect>
+  
+  <rect x="222" y="288" width="36" height="30" fill="#0E6655" fill-opacity="0.22"></rect>
+  <rect x="150" y="316" width="180" height="18" rx="9" fill="url(#s-card)"></rect>
+  <rect x="150" y="316" width="180" height="18" rx="9" stroke="#0E6655" stroke-opacity="0.08" stroke-width="1.5"></rect>
+  
+  <g transform="rotate(-7 118 348)">
+    <rect x="66" y="322" width="120" height="58" rx="16" fill="url(#s-chip)"></rect>
+    <rect x="66" y="322" width="120" height="58" rx="16" stroke="#0E6655" stroke-opacity="0.08" stroke-width="1.5"></rect>
+    <path d="M100 344c5-6 15-6 15 3 0 7-9 11-15 17-6-6-15-10-15-17 0-9 10-9 15-3z" fill="url(#s-heart)"></path>
+    <path d="M128 356h9l5-11 8 22 6-15h12" stroke="#1FA588" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+  </g>
+</svg>

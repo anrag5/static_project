@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get &amp; Verify a Certificate — B.V.V.S. Simulation Competency Certification Centre</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="modals.css">
+<style>
+.verify { position: relative; overflow: hidden; color: #fff; border-radius: 30px; margin: 0 24px; background: linear-gradient(135deg, var(--teal-dark) 0%, var(--ink) 100%); box-shadow: var(--sh-lg); }
+.verify::before { content: ''; position: absolute; inset: 0; background: radial-gradient(560px 320px at 88% -10%, rgba(31,165,136,.28), transparent 60%); }
+.verify .inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 52px 56px; }
+.verify .eyebrow { color: var(--mint); } .verify .eyebrow::before { background: var(--mint); }
+.verify h2 { font-family: var(--serif); font-weight: 400; font-size: 36px; letter-spacing: -.02em; line-height: 1.1; margin-bottom: 14px; }
+.verify h2 em { font-style: italic; color: var(--mint); }
+.verify p.vlead { font-size: 16px; color: var(--d-text2); line-height: 1.55; max-width: 440px; }
+.verify-box { background: rgba(255,255,255,.05); border: 1px solid var(--d-border); border-radius: 20px; padding: 26px; backdrop-filter: blur(6px); }
+.verify-box label { font-size: 12.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--mint-soft); }
+.verify-input { display: flex; gap: 10px; margin: 12px 0 6px; }
+.verify-input input { flex: 1; font-family: ui-monospace, monospace; font-size: 15px; letter-spacing: .04em; color: #fff; background: rgba(255,255,255,.06); border: 1px solid var(--d-border); border-radius: 11px; padding: 13px 15px; outline: none; transition: all .15s; }
+.verify-input input::placeholder { color: var(--d-text3); font-family: var(--font); letter-spacing: 0; }
+.verify-input input:focus { border-color: var(--mint); background: rgba(255,255,255,.1); }
+.verify-hint { font-size: 12px; color: var(--d-text3); font-weight: 600; }
+.verify-hint code { color: var(--mint-soft); cursor: pointer; text-decoration: underline dotted; }
+.vres { border-radius: 14px; padding: 18px; display: none; align-items: flex-start; gap: 14px; margin-top: 18px; animation: vpop .24s ease; }
+@keyframes vpop { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+.vres.show { display: flex; }
+.vres.ok { background: rgba(110,231,183,.1); border: 1px solid rgba(110,231,183,.3); }
+.vres.no { background: rgba(255,255,255,.05); border: 1px solid var(--d-border); }
+.vres .vic { width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.vres.ok .vic { background: var(--mint); color: var(--ink); } .vres.no .vic { background: rgba(255,255,255,.1); color: var(--d-text2); }
+.vres b { font-size: 15.5px; font-weight: 800; color: #fff; display: block; }
+.vres .who { font-size: 13.5px; color: var(--d-text2); font-weight: 600; margin-top: 2px; }
+.vres .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.vres .tags span { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.1); color: var(--d-text2); }
+.vres.ok .tags span { background: rgba(110,231,183,.16); color: var(--mint-soft); }
+.band { background: var(--surface2); border: 1px solid var(--border); border-radius: 30px; margin: 0 24px; padding: 48px; text-align: center; }
+.band h2 { font-family: var(--serif); font-weight: 400; font-size: 32px; letter-spacing: -.02em; margin-bottom: 12px; }
+.band p { font-size: 16px; color: var(--text2); max-width: 540px; margin: 0 auto 24px; }
+.band .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+@media(max-width:860px){ .verify .inner { grid-template-columns: 1fr; gap: 30px; padding: 38px 26px; } .verify, .band { margin: 0 12px; } .band { padding: 36px 24px; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <div class="brand-mark"><i class="ti ti-award"></i></div>
+      <div class="brand-txt"><div class="brand-name">B.V.V.S.</div><div class="brand-sub">Simulation Competency Certification Centre</div></div>
+    </a>
+    <nav class="nav-links">
+      <a href="certification-centre.html">Certification Centre</a>
+      <a href="simulation-centre.html">Simulation Centre</a>
+      <a href="for-employer.html">For Employer</a>
+      <a href="get-certificate.html" class="active">Get Certificate</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-signin" href="signin.html">Sign in</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="pbanner center">
+  <i class="ti ti-rosette-discount-check wm"></i>
+  <div class="scrim"></div>
+  <div class="wrap">
+    <div class="pbanner-inner">
+      <span class="pb-eyebrow"><i class="ti ti-rosette-discount-check"></i>Certificates &amp; verification</span>
+      <h1>Get, download &amp; <em>verify</em> a certificate.</h1>
+      <p class="lead">Candidates who pass both the CBT and SBT receive a tamper-proof digital Certificate of Competency. Anyone can confirm a certificate's authenticity in seconds below.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VERIFY WIDGET -->
+<section class="sec" style="padding-top:56px">
+  <div class="verify">
+    <div class="inner">
+      <div>
+        <span class="eyebrow">Certificate verification</span>
+        <h2>Verify a <em>Certificate of Competency</em></h2>
+        <p class="vlead">Enter the certificate ID printed on the credential (or scan its QR code) to confirm it was issued by the centre and see the candidate's scores.</p>
+      </div>
+      <div class="verify-box">
+        <label for="vid">Certificate ID</label>
+        <div class="verify-input">
+          <input id="vid" placeholder="e.g. CCC-2026-4471" autocomplete="off">
+          <button class="btn mint" id="vgo"><i class="ti ti-search"></i>Verify</button>
+        </div>
+        <div class="verify-hint">Try a sample: <code data-sample="CCC-2026-4471">CCC-2026-4471</code> · <code data-sample="CCC-2026-3820">CCC-2026-3820</code></div>
+        <div class="vres" id="vres"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S ON IT -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">What the certificate proves</span><h2 class="sec-title">Both scores, on one <em>credential</em></h2></div>
+    <div class="feat-grid">
+      <div class="feat"><div class="ic"><i class="ti ti-device-desktop"></i></div><h3>CBT theory score</h3><p>The candidate's proctored Computer-Based Test result out of 100.</p></div>
+      <div class="feat"><div class="ic"><i class="ti ti-stethoscope"></i></div><h3>SBT practical grade</h3><p>The examiner-scored grade from the on-site Skill-Based Test.</p></div>
+      <div class="feat"><div class="ic"><i class="ti ti-qrcode"></i></div><h3>QR + unique ID</h3><p>A scannable code and certificate ID that verify authenticity instantly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GET / REGISTER CTA -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <h2>Don't have a certificate yet?</h2>
+      <p>Apply for assessment to sit the CBT and SBT. Pass both and download your verified Certificate of Competency.</p>
+      <div class="row">
+        <button class="btn primary lg" data-assess-open><i class="ti ti-clipboard-check"></i>Apply for assessment</button>
+        <a class="btn ghost lg" href="signin.html"><i class="ti ti-login-2"></i>Sign in to download</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <div class="brand-mark"><i class="ti ti-award"></i></div>
+          <div class="brand-txt"><div class="brand-name">B.V.V.S.</div><div class="brand-sub">Simulation Competency Certification Centre</div></div>
+        </a>
+        <p class="foot-about">An independent assessment centre that examines nursing competency through a Computer-Based Test and a hands-on Skill-Based Test, and issues verified Certificates of Competency.</p>
+        <div class="foot-social"><a href="#" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a><a href="#" aria-label="X"><i class="ti ti-brand-x"></i></a><a href="#" aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a><a href="#" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a></div>
+      </div>
+      <div class="foot-col"><h4>Assessment</h4><ul><li><a href="certification-centre.html">Certification Centre</a></li><li><a href="simulation-centre.html">Simulation Centre</a></li><li><a href="#" data-assess-open>Apply for assessment</a></li><li><a href="get-certificate.html">Verify a certificate</a></li></ul></div>
+      <div class="foot-col"><h4>People</h4><ul><li><a href="signin.html">Sign in</a></li><li><a href="get-certificate.html">Get certificate</a></li><li><a href="#" data-train-open>Book a training</a></li></ul></div>
+      <div class="foot-col"><h4>For Employers</h4><ul><li><a href="for-employer.html">Overview</a></li><li><a href="for-employer.html" data-ccc-open="inquiry">Post a job</a></li><li><a href="get-certificate.html">Verify talent</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><div>&copy; 2026 B.V.V.S. Simulation Competency Certification Centre &middot; All rights reserved</div><div style="display:flex;gap:20px"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a></div></div>
+  </div>
+</footer>
+
+<script src="employer-inquiry.js"></script>
+<script src="training-booking.js"></script>
+<script src="nav.js"></script>
+<script src="assessment-application.js"></script>
+<script src="signin.js"></script>
+<script>
+const CERTS = {
+  'CCC-2026-4471': { name:'Sujata Rao', track:'Critical Care Nursing', cbt:'88 / 100', sbt:'Grade A', issued:'Mar 2026' },
+  'CCC-2026-3820': { name:'Anand M.', track:'Community Health Nursing', cbt:'79 / 100', sbt:'Grade B+', issued:'Feb 2026' },
+  'CCC-2026-5093': { name:'Priya K.', track:'Pediatric & NICU Nursing', cbt:'91 / 100', sbt:'Grade A', issued:'Apr 2026' },
+};
+const vid = document.getElementById('vid'), vres = document.getElementById('vres');
+function verify(){
+  const id = vid.value.trim().toUpperCase();
+  if(!id){ vres.className='vres'; return; }
+  const c = CERTS[id];
+  if(c){
+    vres.className = 'vres ok show';
+    vres.innerHTML = `<div class="vic"><i class="ti ti-rosette-discount-check"></i></div><div><b>Valid certificate — ${c.name}</b><div class="who">${c.track} · Certificate ${id} · Issued ${c.issued}</div><div class="tags"><span>CBT ${c.cbt}</span><span>SBT ${c.sbt}</span><span>Verified by CCC</span></div></div>`;
+  } else {
+    vres.className = 'vres no show';
+    vres.innerHTML = `<div class="vic"><i class="ti ti-help-circle"></i></div><div><b>No certificate found</b><div class="who">We couldn't match <b>${id||'that ID'}</b>. Check the ID on the credential and try again.</div></div>`;
+  }
+}
+document.getElementById('vgo').addEventListener('click', verify);
+vid.addEventListener('keydown', e=>{ if(e.key==='Enter') verify(); });
+document.querySelectorAll('[data-sample]').forEach(el=>el.addEventListener('click',()=>{ vid.value = el.getAttribute('data-sample'); verify(); }));
+</script>
+</body>
+</html>

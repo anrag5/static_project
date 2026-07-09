@@ -1,0 +1,41 @@
+<svg viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="c-shield" x1="150" y1="110" x2="330" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#12836C"></stop><stop offset="1" stop-color="#094A3D"></stop>
+    </linearGradient>
+    <linearGradient id="c-chip" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#E7F4F0"></stop>
+    </linearGradient>
+    <linearGradient id="c-seal" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#8FF0C7"></stop><stop offset="1" stop-color="#34C99A"></stop>
+    </linearGradient>
+  </defs>
+  <circle cx="240" cy="232" r="196" stroke="#6EE7B7" stroke-opacity="0.14" stroke-width="1.5"></circle>
+  <circle cx="240" cy="232" r="150" stroke="#6EE7B7" stroke-opacity="0.20" stroke-width="1.5"></circle>
+  <circle cx="392" cy="140" r="7" fill="#6EE7B7" fill-opacity="0.5"></circle>
+  <circle cx="92" cy="150" r="6" fill="#6EE7B7" fill-opacity="0.4"></circle>
+  
+  <path d="M240 108l108 38v78c0 74-54 112-108 140-54-28-108-66-108-140v-78z" fill="url(#c-shield)"></path>
+  <path d="M240 108l108 38v78c0 74-54 112-108 140-54-28-108-66-108-140v-78z" stroke="#6EE7B7" stroke-opacity="0.28" stroke-width="2"></path>
+  <path d="M204 244l24 24 48-56" stroke="#8FF0C7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path>
+  
+  <g transform="rotate(-8 118 356)">
+    <rect x="70" y="308" width="96" height="96" rx="16" fill="url(#c-chip)"></rect>
+    <rect x="70" y="308" width="96" height="96" rx="16" stroke="#0E6655" stroke-opacity="0.08" stroke-width="1.5"></rect>
+    <g fill="#0E6655">
+      <rect x="86" y="324" width="22" height="22" rx="4"></rect>
+      <rect x="128" y="324" width="22" height="22" rx="4"></rect>
+      <rect x="86" y="366" width="22" height="22" rx="4"></rect>
+      <rect x="128" y="366" width="10" height="10" rx="2"></rect>
+      <rect x="144" y="366" width="6" height="6" rx="1"></rect>
+      <rect x="128" y="382" width="6" height="6" rx="1"></rect>
+      <rect x="140" y="378" width="10" height="10" rx="2"></rect>
+    </g>
+  </g>
+  
+  <g transform="rotate(8 372 158)">
+    <path d="M372 116l11 20 22-8-8 22 20 11-20 11 8 22-22-8-11 20-11-20-22 8 8-22-20-11 20-11-8-22 22 8z" fill="url(#c-seal)"></path>
+    <circle cx="372" cy="158" r="20" fill="#0E6655"></circle>
+    <path d="M363 158l6 6 12-13" stroke="#8FF0C7" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+  </g>
+</svg>

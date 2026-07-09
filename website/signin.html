@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — B.V.V.S. Simulation Competency Certification Centre</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="modals.css">
+<style>
+.auth { min-height: calc(100vh - 74px); display: grid; grid-template-columns: 1.05fr .95fr; }
+.auth-aside { position: relative; overflow: hidden; background: linear-gradient(150deg, var(--teal) 0%, var(--teal-dark) 60%, var(--ink) 100%); color: #fff; padding: 64px 56px; display: flex; flex-direction: column; justify-content: space-between; }
+.auth-aside::before { content: ''; position: absolute; inset: 0; background: radial-gradient(560px 320px at 80% -8%, rgba(31,165,136,.32), transparent 62%); }
+.auth-aside > * { position: relative; }
+.auth-aside .eyebrow { color: var(--mint); } .auth-aside .eyebrow::before { background: var(--mint); }
+.auth-aside h2 { font-family: var(--serif); font-weight: 400; font-size: 40px; letter-spacing: -.02em; line-height: 1.1; margin: 8px 0 18px; text-wrap: balance; }
+.auth-aside p { font-size: 16.5px; color: rgba(255,255,255,.86); line-height: 1.6; max-width: 420px; }
+.auth-points { display: grid; gap: 14px; margin-top: 30px; }
+.auth-points div { display: flex; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 600; color: rgba(255,255,255,.92); }
+.auth-points i { font-size: 20px; color: var(--mint); }
+.auth-main { display: flex; align-items: center; justify-content: center; padding: 48px 32px; }
+.auth-card { width: 100%; max-width: 420px; }
+.auth-card h1 { font-family: var(--serif); font-weight: 400; font-size: 34px; letter-spacing: -.02em; margin-bottom: 6px; }
+.auth-card .sub { font-size: 15px; color: var(--text2); margin-bottom: 28px; }
+@media(max-width:900px){ .auth { grid-template-columns: 1fr; } .auth-aside { display: none; } }
+</style>
+</head>
+<body class="nav-solid">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <div class="brand-mark"><i class="ti ti-award"></i></div>
+      <div class="brand-txt"><div class="brand-name">B.V.V.S.</div><div class="brand-sub">Simulation Competency Certification Centre</div></div>
+    </a>
+    <nav class="nav-links">
+      <a href="certification-centre.html">Certification Centre</a>
+      <a href="simulation-centre.html">Simulation Centre</a>
+      <a href="for-employer.html">For Employer</a>
+      <a href="get-certificate.html">Get Certificate</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-signin active" href="signin.html">Sign in</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
+  </div>
+</header>
+
+<div class="auth">
+  <aside class="auth-aside">
+    <div>
+      <span class="eyebrow">Candidate portal</span>
+      <h2>Your results, certificates &amp; bookings — in one place.</h2>
+      <p>Sign in to track your CBT and SBT progress, download your Certificate of Competency, and manage training sessions.</p>
+    </div>
+    <div class="auth-points">
+      <div><i class="ti ti-checkup-list"></i>View CBT scores &amp; SBT grades</div>
+      <div><i class="ti ti-rosette-discount-check"></i>Download verified certificates</div>
+      <div><i class="ti ti-calendar-event"></i>Manage assessment &amp; training slots</div>
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div id="auth-body">
+        <h1>Welcome back</h1>
+        <p class="sub">Sign in to your candidate account.</p>
+        <form id="auth-form" novalidate>
+          <div class="ccc-grid" style="grid-template-columns:1fr">
+            <div class="ccc-field" data-k="email"><label>Email or candidate ID<span class="req">*</span></label><input name="email" placeholder="name@email.com or CCC-2026-XXXX"><div class="msg">Please enter your email or candidate ID.</div></div>
+            <div class="ccc-field" data-k="pass"><label>Password<span class="req">*</span></label>
+              <div class="ccc-passwrap"><input name="pass" type="password" placeholder="Your password"><button type="button" class="ccc-eye" id="eye" aria-label="Show password"><i class="ti ti-eye"></i></button></div>
+              <div class="msg">Please enter your password.</div></div>
+          </div>
+          <div class="ccc-rowline"><label><input type="checkbox" name="remember" checked>Remember me</label><a href="#" id="forgot">Forgot password?</a></div>
+          <div class="ccc-foot block"><button type="submit" class="ccc-btn pri block"><i class="ti ti-login-2"></i>Sign in</button></div>
+          <div class="ccc-or">or continue with</div>
+          <div class="ccc-sso">
+            <button type="button"><i class="ti ti-brand-google"></i>Google</button>
+            <button type="button"><i class="ti ti-id-badge-2"></i>ABHA / Health ID</button>
+          </div>
+          <div class="ccc-alt">New here? <a href="#" data-assess-open>Apply for assessment</a> to create an account.</div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <div class="brand-mark"><i class="ti ti-award"></i></div>
+          <div class="brand-txt"><div class="brand-name">B.V.V.S.</div><div class="brand-sub">Simulation Competency Certification Centre</div></div>
+        </a>
+        <p class="foot-about">An independent assessment centre that examines nursing competency through a Computer-Based Test and a hands-on Skill-Based Test, and issues verified Certificates of Competency.</p>
+        <div class="foot-social"><a href="#" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a><a href="#" aria-label="X"><i class="ti ti-brand-x"></i></a><a href="#" aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a><a href="#" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a></div>
+      </div>
+      <div class="foot-col"><h4>Assessment</h4><ul><li><a href="certification-centre.html">Certification Centre</a></li><li><a href="simulation-centre.html">Simulation Centre</a></li><li><a href="#" data-assess-open>Apply for assessment</a></li><li><a href="get-certificate.html">Verify a certificate</a></li></ul></div>
+      <div class="foot-col"><h4>People</h4><ul><li><a href="signin.html">Sign in</a></li><li><a href="get-certificate.html">Get certificate</a></li><li><a href="#" data-train-open>Book a training</a></li></ul></div>
+      <div class="foot-col"><h4>For Employers</h4><ul><li><a href="for-employer.html">Overview</a></li><li><a href="for-employer.html" data-ccc-open="inquiry">Post a job</a></li><li><a href="get-certificate.html">Verify talent</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><div>&copy; 2026 B.V.V.S. Simulation Competency Certification Centre &middot; All rights reserved</div><div style="display:flex;gap:20px"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a></div></div>
+  </div>
+</footer>
+
+<script src="employer-inquiry.js"></script>
+<script src="training-booking.js"></script>
+<script src="nav.js"></script>
+<script src="assessment-application.js"></script>
+<script>
+(function(){
+  var body = document.getElementById('auth-body');
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var f = document.getElementById('auth-form');
+  document.getElementById('eye').addEventListener('click', function(){
+    var inp = f.pass, showing = inp.type === 'text';
+    inp.type = showing ? 'password' : 'text';
+    this.innerHTML = showing ? '<i class="ti ti-eye"></i>' : '<i class="ti ti-eye-off"></i>';
+  });
+  document.getElementById('forgot').addEventListener('click', function(e){
+    e.preventDefault();
+    body.innerHTML = '<div class="ccc-done"><div class="tick"><i class="ti ti-mail-fast"></i></div><h4>Reset link on its way</h4><p>If an account exists, we\u2019ll email a password-reset link. Check your inbox in a few minutes.</p><div class="ccc-foot" style="justify-content:center;margin-top:20px;"><a class="ccc-btn pri" href="signin.html"><i class="ti ti-arrow-left"></i>Back to sign in</a></div></div>';
+  });
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    f.querySelectorAll('.ccc-field.err').forEach(function(x){ x.classList.remove('err'); });
+    var email = f.email.value.trim(), pass = f.pass.value.trim(), ok = true;
+    if(!email){ f.querySelector('[data-k="email"]').classList.add('err'); ok=false; }
+    if(!pass){ f.querySelector('[data-k="pass"]').classList.add('err'); ok=false; }
+    if(!ok) return;
+    body.innerHTML = '<div class="ccc-done"><div class="tick"><i class="ti ti-check"></i></div><h4>Welcome back</h4><p>Signed in as <b>'+esc(email)+'</b>. Redirecting you to your dashboard\u2026</p><div class="ccc-foot" style="justify-content:center;margin-top:20px;"><a class="ccc-btn pri" href="index.html"><i class="ti ti-layout-dashboard"></i>Continue</a></div></div>';
+  });
+})();
+</script>
+</body>
+</html>
