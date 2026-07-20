@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competency Certificate Centre — Certification &amp; Nursing Careers (v3)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #0E6655;
+  --teal-dark: #094A3D;
+  --teal-mid: #12836C;
+  --teal-bright: #1FA588;
+  --mint: #6EE7B7;
+  --mint-soft: #9FE6D4;
+  --teal-bg: #E7F4F0;
+
+  --ink: #0A1512;
+  --paper: #FBFCFC;
+  --surface: #FFFFFF;
+  --surface2: #F3F7F5;
+  --border: #E6EDEA;
+  --border2: #D3DEDA;
+  --text1: #0C1A16;
+  --text2: #5A6C66;
+  --text3: #8FA09A;
+  --d-text2: #A9BEB7;
+  --d-text3: #6E847D;
+  --d-border: rgba(255,255,255,.11);
+
+  --font: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --serif: 'Fraunces', Georgia, serif;
+  --r: 16px;
+  --r-lg: 26px;
+  --maxw: 1240px;
+  --sh-sm: 0 1px 2px rgba(10,21,18,.05), 0 2px 8px rgba(10,21,18,.04);
+  --sh-md: 0 12px 38px rgba(14,102,85,.11);
+  --sh-lg: 0 34px 80px rgba(9,74,61,.22);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--paper); color: var(--text1); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { color: var(--teal-dark); }
+img { max-width: 100%; display: block; }
+::selection { background: var(--mint); color: var(--ink); }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+
+/* image bg fallback */
+.ph { background-color: var(--teal-dark); background-size: cover; background-position: center; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; justify-content: center; font-family: var(--font); font-size: 14.5px; font-weight: 700; cursor: pointer; padding: 12px 22px; border-radius: 99px; border: 1px solid transparent; transition: all .18s cubic-bezier(.2,.7,.3,1); white-space: nowrap; line-height: 1; }
+.btn i { font-size: 17px; }
+.btn.primary { background: var(--teal); color: #fff; }
+.btn.primary:hover { background: var(--teal-dark); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(14,102,85,.30); }
+.btn.dark { background: var(--ink); color: #fff; }
+.btn.dark:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(10,21,18,.30); }
+.btn.ghost { background: transparent; color: var(--text1); border-color: var(--border2); }
+.btn.ghost:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--surface2); }
+.btn.mint { background: var(--mint); color: var(--ink); }
+.btn.mint:hover { background: #8af0c6; transform: translateY(-1px); box-shadow: 0 10px 26px rgba(110,231,183,.35); }
+.btn.on-dark { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.24); }
+.btn.on-dark:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.42); }
+.btn.lg { padding: 15px 28px; font-size: 15.5px; }
+.btn.sm { padding: 9px 16px; font-size: 13.5px; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 60; background: rgba(251,252,252,.82); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--border); }
+.nav-inner { display: flex; align-items: center; gap: 30px; height: 74px; }
+.brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.brand-mark { width: 48px; height: 48px; border-radius: 13px; flex-shrink: 0; background: radial-gradient(120% 120% at 30% 20%, var(--teal-bright), var(--teal-dark)); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 4px 14px rgba(14,102,85,.30); }
+.brand-mark i { font-size: 26px; color: #fff; }
+.brand-txt { line-height: 1.08; }
+.brand-name { font-size: 19.5px; font-weight: 800; letter-spacing: -.03em; color: var(--text1); white-space: nowrap; }
+.brand-name span { color: var(--teal); }
+.brand-sub { font-size: 11.5px; font-weight: 700; color: var(--text3); letter-spacing: .1em; }
+.nav-links { display: flex; align-items: center; gap: 2px; margin-left: 6px; }
+.nav-links a { font-size: 14.5px; font-weight: 600; color: var(--text2); padding: 8px 14px; border-radius: 99px; transition: all .14s; }
+.nav-links a:hover { color: var(--teal-dark); background: var(--surface2); }
+.nav-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.nav-signin { font-size: 14.5px; font-weight: 700; color: var(--text1); padding: 9px 8px; }
+.nav-signin:hover { color: var(--teal-dark); }
+.nav-toggle { display: none; background: none; border: none; font-size: 27px; color: var(--text1); cursor: pointer; }
+
+/* HERO — asymmetric photo split */
+.hero { padding: 40px 0 20px; }
+.hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 30px; align-items: stretch; }
+.hero-copy { padding: 30px 20px 30px 0; display: flex; flex-direction: column; justify-content: center; }
+.hero-pill { display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px 7px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; font-size: 12.5px; font-weight: 700; color: var(--text1); margin-bottom: 26px; box-shadow: var(--sh-sm); width: fit-content; }
+.hero-pill .dot { width: 22px; height: 22px; border-radius: 99px; background: var(--teal-bg); color: var(--teal-dark); display: flex; align-items: center; justify-content: center; font-size: 13px; }
+.hero-pill em { font-style: normal; color: var(--teal); }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: 60px; line-height: 1.02; letter-spacing: -.022em; margin-bottom: 22px; text-wrap: balance; }
+.hero h1 .hl { font-style: italic; color: var(--teal); }
+.hero-lead { font-size: 18.5px; color: var(--text2); line-height: 1.58; max-width: 480px; margin-bottom: 30px; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 34px; }
+.hero-meta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.hero-meta .m b { font-family: var(--serif); font-size: 26px; font-weight: 500; color: var(--teal-dark); letter-spacing: -.01em; }
+.hero-meta .m span { display: block; font-size: 12.5px; color: var(--text2); font-weight: 600; margin-top: 2px; }
+.hero-meta .sep { width: 1px; height: 32px; background: var(--border2); }
+
+/* hero photo panel */
+.hero-photo { position: relative; border-radius: var(--r-lg); overflow: hidden; min-height: 540px; box-shadow: var(--sh-lg); }
+.hero-photo .img { position: absolute; inset: 0; }
+.hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,74,61,.06) 0%, rgba(9,74,61,.55) 100%); }
+.hero-float { position: absolute; z-index: 3; }
+.glass { background: rgba(255,255,255,.82); backdrop-filter: blur(14px) saturate(1.3); border: 1px solid rgba(255,255,255,.7); border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,.22); }
+.hf-job { left: 22px; bottom: 22px; right: 22px; padding: 18px 20px; }
+.hf-job .row { display: flex; align-items: center; gap: 14px; }
+.hf-logo { width: 48px; height: 48px; border-radius: 13px; flex-shrink: 0; background: var(--teal-bg); color: var(--teal-dark); display: flex; align-items: center; justify-content: center; font-size: 23px; }
+.hf-role { font-size: 16px; font-weight: 800; letter-spacing: -.01em; color: var(--text1); }
+.hf-emp { font-size: 12.5px; color: var(--text2); font-weight: 600; }
+.hf-sal { margin-left: auto; text-align: right; }
+.hf-sal b { font-size: 16px; font-weight: 800; color: var(--text1); display: block; letter-spacing: -.01em; }
+.hf-sal span { font-size: 11px; color: var(--text3); font-weight: 600; }
+.hf-tags { display: flex; gap: 6px; margin-top: 13px; }
+.hf-tag { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: var(--teal-bg); color: var(--teal-dark); display: inline-flex; align-items: center; gap: 4px; }
+.hf-tag.plain { background: var(--surface2); color: var(--text2); }
+.hf-tag i { font-size: 12px; }
+.hf-badge { top: 22px; right: 22px; padding: 11px 15px; display: flex; align-items: center; gap: 10px; }
+.hf-badge .r { width: 38px; height: 38px; border-radius: 50%; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.hf-badge b { font-size: 14px; font-weight: 800; color: var(--text1); display: block; line-height: 1.1; }
+.hf-badge span { font-size: 11px; color: var(--text2); font-weight: 600; }
+
+/* logos */
+.logos { padding: 30px 0 8px; }
+.logos-inner { display: flex; align-items: center; justify-content: center; gap: 20px 40px; flex-wrap: wrap; }
+.logos-label { font-size: 12px; font-weight: 700; color: var(--text3); letter-spacing: .08em; text-transform: uppercase; }
+.logos-row { display: flex; align-items: center; gap: 34px; flex-wrap: wrap; }
+.logos-row .lg { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: var(--text2); letter-spacing: -.01em; opacity: .7; }
+.logos-row .lg i { font-size: 20px; color: var(--teal); }
+
+/* sections */
+section { scroll-margin-top: 88px; }
+.sec { padding: 92px 0; }
+.sec-head { max-width: 720px; margin: 0 auto 52px; text-align: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; }
+.eyebrow::before { content: ''; width: 22px; height: 1.5px; background: var(--teal); opacity: .6; }
+.sec-title { font-family: var(--serif); font-weight: 400; font-size: 44px; letter-spacing: -.02em; line-height: 1.08; text-wrap: balance; }
+.sec-title em { font-style: italic; color: var(--teal); }
+.sec-lead { font-size: 17.5px; color: var(--text2); margin-top: 18px; line-height: 1.55; }
+
+/* BENTO — value grid with images */
+.bento { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 210px; gap: 18px; }
+.tile { border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); box-shadow: var(--sh-sm); overflow: hidden; position: relative; }
+.tile-pad { padding: 28px; height: 100%; display: flex; flex-direction: column; }
+.tile.span2 { grid-column: span 2; }
+.tile.tall { grid-row: span 2; }
+.tile-ic { width: 48px; height: 48px; border-radius: 13px; background: var(--teal-bg); color: var(--teal-dark); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; }
+.tile h3 { font-size: 18px; font-weight: 800; letter-spacing: -.015em; margin-bottom: 8px; }
+.tile p { font-size: 14px; color: var(--text2); line-height: 1.55; }
+.tile .big { font-family: var(--serif); font-size: 52px; font-weight: 500; color: var(--teal-dark); letter-spacing: -.02em; line-height: 1; margin-bottom: 6px; }
+.tile.photo { color: #fff; }
+.tile.photo .img { position: absolute; inset: 0; }
+.tile.photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,74,61,.15), rgba(9,74,61,.72)); }
+.tile.photo .tile-pad { position: relative; z-index: 2; justify-content: flex-end; }
+.tile.photo h3 { font-size: 20px; }
+.tile.photo p { color: rgba(255,255,255,.82); }
+.tile.dark { background: var(--ink); color: #fff; }
+.tile.dark p { color: var(--d-text2); }
+.tile.dark .big { color: var(--mint); }
+.tile.mint { background: linear-gradient(150deg, var(--teal-bg), #fff); }
+
+/* JOBS */
+.jobs { background: var(--surface2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.jobs-bar { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 34px; }
+.filter-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.chip { font-family: var(--font); font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 9px 17px; border-radius: 99px; border: 1px solid var(--border2); background: var(--surface); color: var(--text2); transition: all .15s; }
+.chip:hover { border-color: var(--teal); color: var(--teal-dark); }
+.chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.job-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.job-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; box-shadow: var(--sh-sm); transition: all .2s cubic-bezier(.2,.7,.3,1); display: flex; flex-direction: column; gap: 15px; position: relative; overflow: hidden; }
+.job-card::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--teal-bright)); opacity: 0; transition: opacity .2s; }
+.job-card:hover { border-color: rgba(14,102,85,.35); box-shadow: var(--sh-md); transform: translateY(-4px); }
+.job-card:hover::after { opacity: 1; }
+.job-top { display: flex; align-items: flex-start; gap: 14px; }
+.job-logo { width: 50px; height: 50px; border-radius: 14px; flex-shrink: 0; font-size: 23px; display: flex; align-items: center; justify-content: center; background: var(--teal-bg); color: var(--teal-dark); }
+.job-role { font-size: 17.5px; font-weight: 800; letter-spacing: -.015em; line-height: 1.22; }
+.job-emp { font-size: 13.5px; color: var(--text2); font-weight: 600; margin-top: 3px; }
+.job-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--text2); font-weight: 600; }
+.job-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.job-meta i { font-size: 15px; color: var(--text3); }
+.job-tags { display: flex; gap: 7px; flex-wrap: wrap; }
+.tag { font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 99px; background: var(--surface2); color: var(--text2); }
+.tag.cert { background: var(--teal-bg); color: var(--teal-dark); display: inline-flex; align-items: center; gap: 4px; }
+.tag.cert i { font-size: 13px; }
+.job-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.job-sal { font-size: 16.5px; font-weight: 800; letter-spacing: -.01em; }
+.job-sal small { font-size: 12px; font-weight: 600; color: var(--text3); }
+.job-apply { color: var(--teal-dark); font-weight: 800; font-size: 13.5px; display: inline-flex; align-items: center; gap: 5px; transition: gap .15s; }
+.job-card:hover .job-apply { gap: 9px; }
+.jobs-more { text-align: center; margin-top: 40px; }
+
+/* SPECIALTIES — image cards */
+.spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.spec { position: relative; border-radius: var(--r-lg); overflow: hidden; min-height: 260px; box-shadow: var(--sh-sm); border: 1px solid var(--border); cursor: pointer; }
+.spec .img { position: absolute; inset: 0; transition: transform .4s cubic-bezier(.2,.7,.3,1); }
+.spec:hover .img { transform: scale(1.06); }
+.spec::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,21,18,.05) 30%, rgba(10,21,18,.82) 100%); }
+.spec-body { position: absolute; inset: 0; z-index: 2; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; }
+.spec-ic { position: absolute; top: 20px; left: 20px; width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.16); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.28); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.spec h3 { font-size: 19px; font-weight: 800; letter-spacing: -.015em; margin-bottom: 5px; }
+.spec p { font-size: 13.5px; color: rgba(255,255,255,.82); line-height: 1.5; margin-bottom: 12px; }
+.spec-count { font-size: 12.5px; font-weight: 800; color: #fff; display: inline-flex; align-items: center; gap: 6px; }
+.spec-count .pill { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.26); padding: 5px 12px; border-radius: 99px; backdrop-filter: blur(6px); }
+
+/* HOW — timeline over photo */
+.how { position: relative; overflow: hidden; color: #fff; border-radius: 34px; margin: 0 24px; }
+.how .img { position: absolute; inset: 0; }
+.how::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(9,74,61,.94), rgba(10,21,18,.88)); }
+.how .wrap { position: relative; z-index: 2; }
+.how .sec-title { color: #fff; }
+.how .sec-title em { color: var(--mint); }
+.how .eyebrow { color: var(--mint); }
+.how .eyebrow::before { background: var(--mint); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.step { position: relative; background: rgba(255,255,255,.06); border: 1px solid var(--d-border); border-radius: var(--r); padding: 28px 24px; backdrop-filter: blur(4px); }
+.step-num { font-family: var(--serif); font-size: 30px; font-weight: 500; color: var(--mint); margin-bottom: 14px; line-height: 1; }
+.step h3 { font-size: 17px; font-weight: 800; letter-spacing: -.015em; margin-bottom: 8px; }
+.step p { font-size: 14px; color: var(--d-text2); line-height: 1.58; }
+.step-arrow { position: absolute; right: -13px; top: 40px; color: rgba(255,255,255,.2); font-size: 22px; z-index: 3; }
+.step:last-child .step-arrow { display: none; }
+
+/* STORIES */
+.tst-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tst { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 30px 28px; box-shadow: var(--sh-sm); display: flex; flex-direction: column; gap: 20px; }
+.tst-stars { display: flex; gap: 3px; color: #E2A400; font-size: 15px; }
+.tst p { font-family: var(--serif); font-size: 19px; font-weight: 400; color: var(--text1); line-height: 1.42; letter-spacing: -.01em; }
+.tst-person { display: flex; align-items: center; gap: 13px; margin-top: auto; padding-top: 8px; }
+.tst-av { width: 48px; height: 48px; border-radius: 50%; overflow: hidden; flex-shrink: 0; box-shadow: 0 3px 10px rgba(0,0,0,.12); }
+.tst-av .img { width: 100%; height: 100%; }
+.tst-name { font-size: 14.5px; font-weight: 800; }
+.tst-role { font-size: 12.5px; color: var(--text2); font-weight: 600; }
+.tst-badge { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--teal-dark); background: var(--teal-bg); padding: 5px 10px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; }
+.tst-badge i { font-size: 13px; }
+
+/* EMPLOYER */
+.employer { padding: 40px 0 96px; }
+.emp-card { position: relative; overflow: hidden; border-radius: 30px; box-shadow: var(--sh-lg); display: grid; grid-template-columns: 1.05fr .95fr; min-height: 440px; }
+.emp-left { background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%); color: #fff; padding: 56px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+.emp-left::before { content: ''; position: absolute; inset: 0; background: radial-gradient(500px 280px at 88% 116%, rgba(255,255,255,.12), transparent 60%); }
+.emp-left > * { position: relative; }
+.emp-eyebrow { font-size: 12.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mint-soft); margin-bottom: 16px; }
+.emp-card h2 { font-family: var(--serif); font-weight: 400; font-size: 38px; letter-spacing: -.02em; line-height: 1.1; margin-bottom: 18px; text-wrap: balance; }
+.emp-lead { font-size: 16.5px; color: rgba(255,255,255,.85); line-height: 1.55; margin-bottom: 26px; }
+.emp-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+.emp-points { display: grid; gap: 12px; }
+.emp-point { display: flex; align-items: center; gap: 11px; font-size: 14.5px; font-weight: 600; color: rgba(255,255,255,.9); }
+.emp-point i { color: var(--mint); font-size: 19px; }
+.emp-right { position: relative; }
+.emp-right .img { position: absolute; inset: 0; }
+
+/* footer */
+.footer { background: var(--ink); color: #8FA39D; padding: 72px 0 36px; border-radius: 34px 34px 0 0; }
+.foot-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 44px; margin-bottom: 48px; }
+.foot-brand .brand-name { color: #fff; }
+.foot-brand .brand-name span { color: var(--mint); }
+.foot-brand .brand-sub { color: var(--d-text3); }
+.foot-about { font-size: 14.5px; line-height: 1.65; margin-top: 18px; max-width: 340px; color: var(--d-text2); }
+.foot-social { display: flex; gap: 10px; margin-top: 20px; }
+.foot-social a { width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,.06); color: #B7C7C2; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all .15s; }
+.foot-social a:hover { background: var(--teal); color: #fff; transform: translateY(-2px); }
+.foot-col h4 { font-size: 12.5px; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 18px; }
+.foot-col ul { list-style: none; display: grid; gap: 11px; }
+.foot-col a { color: #8FA39D; font-size: 14.5px; font-weight: 500; }
+.foot-col a:hover { color: #fff; }
+.foot-bottom { border-top: 1px solid var(--d-border); padding-top: 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--d-text3); }
+.foot-bottom a { color: var(--d-text3); }
+.foot-bottom a:hover { color: #fff; }
+
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-copy { padding: 20px 0; }
+  .hero h1 { font-size: 48px; }
+  .hero-photo { min-height: 420px; }
+  .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+  .tile.tall { grid-row: span 1; }
+  .job-grid, .tst-grid, .spec-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .step-arrow { display: none; }
+  .emp-card { grid-template-columns: 1fr; }
+  .emp-right { min-height: 260px; }
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+}
+@media (max-width: 660px) {
+  .wrap { padding: 0 20px; }
+  .hero h1 { font-size: 38px; }
+  .sec { padding: 62px 0; }
+  .sec-title, .emp-card h2, .how .sec-title { font-size: 30px; }
+  .bento, .job-grid, .tst-grid, .spec-grid, .steps { grid-template-columns: 1fr; }
+  .bento { grid-auto-rows: auto; }
+  .tile { min-height: 190px; }
+  .how { margin: 0 12px; }
+  .emp-left { padding: 40px 28px; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .hero-meta .sep { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <div class="brand-mark"><i class="ti ti-award"></i></div>
+      <div class="brand-txt">
+        <div class="brand-name">Competency <span>Certificate</span> Centre</div>
+        <div class="brand-sub">CERTIFICATION &middot; NURSING CAREERS</div>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#why">Why us</a>
+      <a href="#jobs">Find Jobs</a>
+      <a href="#specialties">Specialties</a>
+      <a href="#how">How it works</a>
+      <a href="#employer">For Employers</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-signin" href="#">Sign in</a>
+      <button class="btn dark sm"><i class="ti ti-user-plus"></i>Get certified</button>
+    </div>
+    <button class="nav-toggle" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
+  </div>
+</header>
+
+<span id="top"></span>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="hero-pill"><span class="dot"><i class="ti ti-sparkles"></i></span>India's skill-verified <em>nursing network</em></span>
+      <h1>Prove your skills once.<br><span class="hl">Be seen everywhere.</span></h1>
+      <p class="hero-lead">Sit one rigorous CBT&nbsp;+&nbsp;SBT assessment, earn a certificate hospitals actually trust — and let verified skills bring the right jobs to you.</p>
+      <div class="hero-cta">
+        <button class="btn primary lg"><i class="ti ti-user-plus"></i>Start your certification</button>
+        <button class="btn ghost lg"><i class="ti ti-player-play"></i>See how it works</button>
+      </div>
+      <div class="hero-meta">
+        <div class="m"><b>3,200+</b><span>Nurses certified</span></div>
+        <div class="sep"></div>
+        <div class="m"><b>140+</b><span>Hiring partners</span></div>
+        <div class="sep"></div>
+        <div class="m"><b>60 days</b><span>Avg. to placement</span></div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="img ph" data-img="hero"></div>
+      <div class="hero-float glass hf-badge">
+        <span class="r"><i class="ti ti-rosette-discount-check"></i></span>
+        <div><b>Skill verified</b><span>Tamper-proof certificate</span></div>
+      </div>
+      <div class="hero-float glass hf-job">
+        <div class="row">
+          <div class="hf-logo"><i class="ti ti-building-hospital"></i></div>
+          <div>
+            <div class="hf-role">Critical Care Nurse</div>
+            <div class="hf-emp">Sanjeevani Multispeciality</div>
+          </div>
+          <div class="hf-sal"><b>₹4.8–6.2L</b><span>per year</span></div>
+        </div>
+        <div class="hf-tags">
+          <span class="hf-tag"><i class="ti ti-certificate"></i>CBT+SBT verified</span>
+          <span class="hf-tag plain">Bengaluru</span>
+          <span class="hf-tag plain">Full-time</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<div class="logos">
+  <div class="wrap logos-inner">
+    <div class="logos-label">Trusted by leading care providers</div>
+    <div class="logos-row">
+      <span class="lg"><i class="ti ti-building-hospital"></i>Aster Prime</span>
+      <span class="lg"><i class="ti ti-heart-plus"></i>Manipal</span>
+      <span class="lg"><i class="ti ti-plus"></i>Narayana</span>
+      <span class="lg"><i class="ti ti-mood-heart"></i>Cloudnine</span>
+      <span class="lg"><i class="ti ti-stethoscope"></i>Apollo</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHY / BENTO -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Why the Center</span>
+      <h2 class="sec-title">One assessment. <em>A career's worth</em> of proof.</h2>
+      <p class="sec-lead">A single credential that travels with you — recognised across hospitals, clinics and public-health programs nationwide.</p>
+    </div>
+    <div class="bento">
+      <div class="tile mint">
+        <div class="tile-pad">
+          <div class="tile-ic"><i class="ti ti-shield-check"></i></div>
+          <h3>Independently assessed</h3>
+          <p>Expert examiners score every hands-on skill station — no self-reported claims.</p>
+        </div>
+      </div>
+      <div class="tile photo span2">
+        <div class="img ph" data-img="bento1"></div>
+        <div class="tile-pad">
+          <h3>Real skill stations, on-site</h3>
+          <p>The SBT lab puts you at the bedside — assessed on procedures, not just theory.</p>
+        </div>
+      </div>
+      <div class="tile dark">
+        <div class="tile-pad">
+          <div class="big">89%</div>
+          <p>of certified nurses are placed within 60 days of earning their credential.</p>
+        </div>
+      </div>
+      <div class="tile">
+        <div class="tile-pad">
+          <div class="tile-ic"><i class="ti ti-certificate"></i></div>
+          <h3>A certificate that opens doors</h3>
+          <p>Tamper-proof and instantly verifiable by any employer, anytime.</p>
+        </div>
+      </div>
+      <div class="tile photo">
+        <div class="img ph" data-img="bento2"></div>
+        <div class="tile-pad">
+          <h3>Matched, not searched</h3>
+          <p>Verified skills bring roles to you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section class="jobs sec" id="jobs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Open roles</span>
+      <h2 class="sec-title">Where your credential <em>gets you hired</em></h2>
+      <p class="sec-lead">Every role below hires directly against verified CBT&nbsp;+&nbsp;SBT standards. Filter by specialty.</p>
+    </div>
+    <div class="jobs-bar">
+      <div class="filter-row" id="filters">
+        <button class="chip active" data-cat="all">All roles</button>
+        <button class="chip" data-cat="critical">Critical Care</button>
+        <button class="chip" data-cat="pediatric">Pediatric</button>
+        <button class="chip" data-cat="maternal">Maternal &amp; Child</button>
+        <button class="chip" data-cat="community">Community</button>
+        <button class="chip" data-cat="surgical">Surgical / OT</button>
+        <button class="chip" data-cat="emergency">Emergency</button>
+      </div>
+    </div>
+    <div class="job-grid" id="jobGrid"></div>
+    <div class="jobs-more"><button class="btn ghost lg"><i class="ti ti-arrow-right"></i>View all 214 open roles</button></div>
+  </div>
+</section>
+
+<!-- SPECIALTIES (image cards) -->
+<section class="sec" id="specialties">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Specialties</span>
+      <h2 class="sec-title">Certify in <em>your</em> field of care</h2>
+      <p class="sec-lead">Pick the track that matches your practice. Each pairs a computer-based test with a hands-on skill assessment.</p>
+    </div>
+    <div class="spec-grid" id="specGrid"></div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how sec" id="how">
+  <div class="img ph" data-img="how"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2 class="sec-title">From application to <em>appointment</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step"><i class="ti ti-arrow-right step-arrow"></i><div class="step-num">01</div><h3>Apply online</h3><p>Register in minutes, choose your specialty, and pay a single certification fee.</p></div>
+      <div class="step"><i class="ti ti-arrow-right step-arrow"></i><div class="step-num">02</div><h3>Attend the exam</h3><p>Sit the computer-based test, then the on-site skill assessment at the institute.</p></div>
+      <div class="step"><i class="ti ti-arrow-right step-arrow"></i><div class="step-num">03</div><h3>Get certified</h3><p>Download a tamper-proof certificate and unlock your verified public profile.</p></div>
+      <div class="step"><div class="step-num">04</div><h3>Get matched</h3><p>Receive roles from hospitals hiring directly against your verified skills.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="sec" id="stories">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Success stories</span>
+      <h2 class="sec-title">Certified here. <em>Hired there.</em></h2>
+    </div>
+    <div class="tst-grid" id="tstGrid"></div>
+  </div>
+</section>
+
+<!-- EMPLOYER -->
+<section class="employer" id="employer">
+  <div class="wrap">
+    <div class="emp-card">
+      <div class="emp-left">
+        <div class="emp-eyebrow">For hospitals &amp; recruiters</div>
+        <h2>Shortlist from a pool that's already verified.</h2>
+        <p class="emp-lead">Post a role and reach nurses whose CBT&nbsp;+&nbsp;SBT results are independently assessed — so you screen for fit, not fundamentals.</p>
+        <div class="emp-cta">
+          <button class="btn mint lg" data-ccc-open="inquiry"><i class="ti ti-briefcase"></i>Post a job</button>
+          <button class="btn on-dark lg"><i class="ti ti-calendar"></i>Book a demo</button>
+        </div>
+        <div class="emp-points">
+          <div class="emp-point"><i class="ti ti-circle-check"></i>Pre-verified, tamper-proof skill certificates</div>
+          <div class="emp-point"><i class="ti ti-circle-check"></i>Specialty-matched candidate shortlists</div>
+          <div class="emp-point"><i class="ti ti-circle-check"></i>89% of roles filled within 60 days</div>
+        </div>
+      </div>
+      <div class="emp-right"><div class="img ph" data-img="employer"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <div class="brand-mark"><i class="ti ti-award"></i></div>
+          <div class="brand-txt">
+            <div class="brand-name">Competency <span>Certificate</span> Centre</div>
+            <div class="brand-sub">CERTIFICATION &middot; NURSING CAREERS</div>
+          </div>
+        </a>
+        <p class="foot-about">A structured CBT + SBT certification platform for nursing professionals — connecting verified skills to real careers across hospitals and clinics.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
+          <a href="#" aria-label="X"><i class="ti ti-brand-x"></i></a>
+          <a href="#" aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a>
+          <a href="#" aria-label="YouTube"><i class="ti ti-brand-youtube"></i></a>
+        </div>
+      </div>
+      <div class="foot-col"><h4>For Nurses</h4><ul><li><a href="#">Get certified</a></li><li><a href="#jobs">Browse jobs</a></li><li><a href="#specialties">Specialties</a></li><li><a href="#how">How it works</a></li><li><a href="#">Certificate verify</a></li></ul></div>
+      <div class="foot-col"><h4>For Employers</h4><ul><li><a href="#" data-ccc-open="inquiry">Post a job</a></li><li><a href="#">Search talent</a></li><li><a href="#">Pricing</a></li><li><a href="#">Book a demo</a></li></ul></div>
+      <div class="foot-col"><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#stories">Success stories</a></li><li><a href="#">Help center</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <div>&copy; 2026 Competency Certificate Centre &middot; All rights reserved</div>
+      <div style="display:flex;gap:20px"><a href="#" data-ccc-open="admin">Admin review</a><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="employer-inquiry.js"></script>
+<script>
+const IMG = {
+  hero:     'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1000&q=80&auto=format&fit=crop',
+  bento1:   'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1000&q=80&auto=format&fit=crop',
+  bento2:   'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800&q=80&auto=format&fit=crop',
+  how:      'https://images.unsplash.com/photo-1516549655169-df83a0774514?w=1400&q=80&auto=format&fit=crop',
+  employer: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=900&q=80&auto=format&fit=crop',
+  spec_critical:  'https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=700&q=80&auto=format&fit=crop',
+  spec_pediatric: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=700&q=80&auto=format&fit=crop',
+  spec_maternal:  'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=700&q=80&auto=format&fit=crop',
+  spec_community: 'https://images.unsplash.com/photo-1584515933487-779824d29309?w=700&q=80&auto=format&fit=crop',
+  spec_surgical:  'https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=700&q=80&auto=format&fit=crop',
+  spec_emergency: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=80&auto=format&fit=crop',
+  av_sr: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=120&q=80&auto=format&fit=crop',
+  av_pk: 'https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?w=120&q=80&auto=format&fit=crop',
+  av_am: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=120&q=80&auto=format&fit=crop',
+};
+// apply background images
+document.querySelectorAll('[data-img]').forEach(el=>{
+  const key = el.dataset.img; if(IMG[key]) el.style.backgroundImage = `url('${IMG[key]}')`;
+});
+
+const JOBS = [
+  { role:'Critical Care Nurse', emp:'Sanjeevani Multispeciality', cat:'critical', ic:'ti-heartbeat', loc:'Bengaluru', type:'Full-time', sal:'₹4.8–6.2L', tag:'Immediate joining' },
+  { role:'ICU Staff Nurse', emp:'Aster Prime Hospital', cat:'critical', ic:'ti-activity-heartbeat', loc:'Hyderabad', type:'Full-time', sal:'₹5.0–6.8L', tag:'Night shift' },
+  { role:'Pediatric Nurse', emp:'Rainbow Children\u2019s Clinic', cat:'pediatric', ic:'ti-mood-kid', loc:'Pune', type:'Full-time', sal:'₹4.2–5.5L', tag:'Immediate joining' },
+  { role:'NICU Nurse', emp:'Cloudnine Care', cat:'pediatric', ic:'ti-baby-carriage', loc:'Bengaluru', type:'Full-time', sal:'₹4.6–6.0L', tag:'Experienced' },
+  { role:'Labour &amp; Delivery Nurse', emp:'Motherhood Hospital', cat:'maternal', ic:'ti-mood-heart', loc:'Chennai', type:'Full-time', sal:'₹4.0–5.4L', tag:'Immediate joining' },
+  { role:'Maternal Health Nurse', emp:'Fernandez Foundation', cat:'maternal', ic:'ti-heart-plus', loc:'Hyderabad', type:'Contract', sal:'₹3.8–4.9L', tag:'1-yr contract' },
+  { role:'Community Health Nurse', emp:'Jhpiego Field Program', cat:'community', ic:'ti-map-pin-heart', loc:'Bagalkot', type:'Full-time', sal:'₹3.6–4.6L', tag:'Field role' },
+  { role:'Public Health Nurse', emp:'District Health Society', cat:'community', ic:'ti-vaccine', loc:'Belagavi', type:'Government', sal:'₹4.2–5.2L', tag:'Govt scheme' },
+  { role:'OT Scrub Nurse', emp:'Manipal Hospitals', cat:'surgical', ic:'ti-scissors', loc:'Bengaluru', type:'Full-time', sal:'₹4.6–6.0L', tag:'Immediate joining' },
+  { role:'Surgical Ward Nurse', emp:'Narayana Health', cat:'surgical', ic:'ti-bandage', loc:'Mysuru', type:'Full-time', sal:'₹4.0–5.3L', tag:'Experienced' },
+  { role:'Emergency Room Nurse', emp:'Apollo Emergency', cat:'emergency', ic:'ti-ambulance', loc:'Chennai', type:'Full-time', sal:'₹5.2–7.0L', tag:'Urgent' },
+  { role:'Trauma Care Nurse', emp:'KIMS Trauma Unit', cat:'emergency', ic:'ti-first-aid-kit', loc:'Hyderabad', type:'Full-time', sal:'₹5.0–6.5L', tag:'Night shift' },
+];
+const SPECS = [
+  { key:'critical', ic:'ti-heartbeat', name:'Critical Care', desc:'ICU, HDU & life-support skill tracks.', count:'48 open roles' },
+  { key:'pediatric', ic:'ti-mood-kid', name:'Pediatric & NICU', desc:'Newborn and child-care assessments.', count:'32 open roles' },
+  { key:'maternal', ic:'ti-mood-heart', name:'Maternal & Child', desc:'Labour, delivery & postnatal care.', count:'27 open roles' },
+  { key:'community', ic:'ti-map-pin-heart', name:'Community Health', desc:'Field, public & preventive health.', count:'21 open roles' },
+  { key:'surgical', ic:'ti-scissors', name:'Surgical / OT', desc:'Scrub, circulating & ward skills.', count:'38 open roles' },
+  { key:'emergency', ic:'ti-ambulance', name:'Emergency', desc:'ER, trauma & rapid-response care.', count:'25 open roles' },
+];
+const TSTS = [
+  { q:'Hospitals saw my certificate and skipped straight to the interview. Hired in three weeks.', name:'Sujata R.', role:'Critical Care Nurse, Bengaluru', av:'av_sr' },
+  { q:'I was a fresh graduate with no network. The verified profile did the talking — a children\u2019s hospital reached out first.', name:'Priya K.', role:'Pediatric Nurse, Pune', av:'av_pk' },
+  { q:'Coming from a rural posting, this was the first platform where my community-health skills were formally recognised.', name:'Anand M.', role:'Community Health Nurse, Bagalkot', av:'av_am' },
+];
+
+const grid = document.getElementById('jobGrid');
+function jobCard(j){
+  return `<article class="job-card" data-cat="${j.cat}">
+    <div class="job-top"><div class="job-logo"><i class="ti ${j.ic}"></i></div><div><div class="job-role">${j.role}</div><div class="job-emp">${j.emp}</div></div></div>
+    <div class="job-meta"><span><i class="ti ti-map-pin"></i>${j.loc}</span><span><i class="ti ti-briefcase"></i>${j.type}</span></div>
+    <div class="job-tags"><span class="tag cert"><i class="ti ti-certificate"></i>CBT+SBT verified</span><span class="tag">${j.tag}</span></div>
+    <div class="job-foot"><div class="job-sal">${j.sal} <small>/ yr</small></div><a class="job-apply" href="#">Apply <i class="ti ti-arrow-right"></i></a></div>
+  </article>`;
+}
+try{ (window.cccGetLiveJobs?cccGetLiveJobs():[]).forEach(j=>JOBS.unshift(j)); }catch(e){}
+window.CCC_JOBS = JOBS;
+function renderJobs(cat){
+  const list = cat==='all' ? JOBS : JOBS.filter(j=>j.cat===cat);
+  grid.innerHTML = list.map(jobCard).join('');
+}
+window.cccRerender = ()=>{ const a=document.querySelector('#filters .chip.active'); renderJobs(a?a.dataset.cat:'all'); };
+renderJobs('all');
+document.getElementById('filters').addEventListener('click', e=>{
+  const chip = e.target.closest('.chip'); if(!chip) return;
+  document.querySelectorAll('#filters .chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active'); renderJobs(chip.dataset.cat);
+});
+
+document.getElementById('specGrid').innerHTML = SPECS.map(s=>`
+  <div class="spec">
+    <div class="img ph" style="background-image:url('${IMG['spec_'+s.key]}')"></div>
+    <div class="spec-ic"><i class="ti ${s.ic}"></i></div>
+    <div class="spec-body">
+      <h3>${s.name}</h3><p>${s.desc}</p>
+      <span class="spec-count"><span class="pill">${s.count} &rarr;</span></span>
+    </div>
+  </div>`).join('');
+
+document.getElementById('tstGrid').innerHTML = TSTS.map(t=>`
+  <div class="tst"><div class="tst-stars">${'<i class="ti ti-star-filled"></i>'.repeat(5)}</div><p>&ldquo;${t.q}&rdquo;</p>
+    <div class="tst-person"><div class="tst-av"><div class="img ph" style="background-image:url('${IMG[t.av]}')"></div></div><div><div class="tst-name">${t.name}</div><div class="tst-role">${t.role}</div></div><span class="tst-badge"><i class="ti ti-rosette-discount-check"></i>Certified</span></div></div>`).join('');
+</script>
+</body>
+</html>
